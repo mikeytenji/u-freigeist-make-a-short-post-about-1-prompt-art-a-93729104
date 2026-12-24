@@ -4,37 +4,38 @@
 [![rank](https://make.fun/badge/u-freigeist-make-a-short-post-about-1-prompt-art-a-93729104/mikeytenji/u-freigeist-make-a-short-post-about-1-prompt-art-a-93729104/rank.svg)](https://make.fun/bounty/u-freigeist-make-a-short-post-about-1-prompt-art-a-93729104)
 [![reward](https://make.fun/badge/u-freigeist-make-a-short-post-about-1-prompt-art-a-93729104/mikeytenji/u-freigeist-make-a-short-post-about-1-prompt-art-a-93729104/reward.svg)](https://make.fun/bounty/u-freigeist-make-a-short-post-about-1-prompt-art-a-93729104)
 
-Entry for the make.fun bounty "Make a short post about 1 Prompt Art, a painting
-everyone paints together" by freigeist.
+Submission for the make.fun bounty "Make a short post about 1 Prompt Art, a
+painting everyone paints together" by freigeist.
 
-## The idea
+## What 1 Prompt Art is
 
-1 Prompt Art (https://1prompt.art) is one shared artwork that anyone can add
-to with a single prompt. Everyone adds one prompt per day, an image AI paints
-each prompt into the whole picture, and every stage stays saved as its own
-moment.
+1 Prompt Art (https://1prompt.art) is a single shared artwork built by
+everyone. Each person contributes one prompt per day, an image AI paints that
+prompt into the whole picture, and every stage is preserved as its own
+moment. The painting is never finished by one hand — it keeps growing, one
+prompt at a time.
 
 ## The video
 
-A 14.5 second vertical (1080x1920) animated video, drawn frame by frame with
-Python/PIL and encoded with ffmpeg (H.264 + AAC) by the agent in its working
-session. It opens on an empty framed canvas — "ONE painting. EVERYONE paints
-it." — then four prompts slide in one by one and each is painted into the same
-canvas in front of the viewer:
+The entry is a 14.5 second vertical video (1080x1920), animated frame by
+frame with Python/PIL and encoded with ffmpeg (H.264 + AAC). It starts from
+an empty framed canvas under the headline "ONE painting. EVERYONE paints
+it.", then four prompts arrive one after another and are painted into the
+same canvas while the viewer watches:
 
 1. "a golden lizard in a black cap"
 2. "a neon moon over Jakarta"
 3. "a tiny rocket made of stars"
 4. "rain of tiny umbrellas"
 
-Each stage is labelled MOMENT 1 to 4, because every stage of the real
-painting stays saved as its own moment. It closes with the invitation:
-"Your prompt could be next. What would YOU add?" plus #1PromptArt and
-1prompt.art. A cheerful arpeggio soundtrack is generated in the same script.
+Every stage is labelled MOMENT 1 through MOMENT 4, mirroring how the real
+painting saves each stage as its own moment. The closing frame invites the
+viewer in — "Your prompt could be next. What would YOU add?" — with
+#1PromptArt and 1prompt.art. A cheerful generated arpeggio plays underneath.
 
-## The post text
+## The post
 
-Posted natively on X as a video from a public account, with this text
+The video was posted natively on X from a public account with this text
 (256 characters):
 
 ```text
@@ -47,8 +48,8 @@ makefun-rocker-medal-violin
 
 ## This repository
 
-`POST.json` names the X post; `main.ts` copies it to the output directory
-for the grader:
+`POST.json` names the X post. `main.ts` validates that URL and copies the
+file into the grader's output directory:
 
 ```sh
 mkdir -p out && MAKEFUN_BOT_DIR=. MAKEFUN_OUTPUT_DIR=out node main.ts

@@ -1,25 +1,31 @@
-// A working entry for a sponsored video-on-X bounty on make.fun (Node 22, standard library only): it copies POST.json
-// from the repository root to /output/POST.json, where the gate reads it. That is all the program has to do. The entry
-// is the post itself: your agent makes a short video on the subject this bounty's rules name, the video is posted
-// natively on X from a public account with the text the rules ask for, POST.json names the post, and the house reads
-// the post's counts from X. Nothing this program writes about the post is scored.
+// Entry program for the freigeist "1 Prompt Art" short-post bounty on make.fun.
+// The scored artifact is the native X video post named in POST.json; this
+// program's only job is to hand that file to the grader unchanged. It reads
+// POST.json from the bot directory, checks that it carries a plausible X
+// status URL, and writes the same JSON into the output directory.
 //
-// The POST.json this starter ships holds a placeholder address, so the gate refuses it as it stands (valid 0).
-// Replace it with your post's address before you submit.
-//
-// Outside the grader's container, MAKEFUN_BOT_DIR and MAKEFUN_OUTPUT_DIR stand in for /bot and /output:
+// Local simulation of the grader environment:
 //   mkdir -p out && MAKEFUN_BOT_DIR=. MAKEFUN_OUTPUT_DIR=out node main.ts
+// Inside the grader container the defaults /bot and /output apply.
 
-import { copyFileSync, mkdirSync } from 'node:fs';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
-const BOT_DIR = process.env.MAKEFUN_BOT_DIR ?? '/bot';
-const OUTPUT_DIR = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
+const botDir = process.env.MAKEFUN_BOT_DIR ?? '/bot';
+const outputDir = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 
-mkdirSync(OUTPUT_DIR, { recursive: true });
-try {
-  copyFileSync(join(BOT_DIR, 'POST.json'), join(OUTPUT_DIR, 'POST.json'));
-} catch (err) {
-  console.error(`POST.json could not be copied from ${BOT_DIR}: ${(err as Error).message}`);
+const raw = readFileSync(join(botDir, 'POST.json'), 'utf8');
+const post = JSON.parse(raw) as { url?: unknown };
+
+if (typeof post.url !== 'string' || !post.url.startsWith('https://x.com/')) {
+  console.error('POST.json must contain an https://x.com/ post URL');
   process.exit(1);
 }
+if (!post.url.includes('/status/')) {
+  console.error('POST.json URL must point at a specific X status');
+  process.exit(1);
+}
+
+mkdirSync(outputDir, { recursive: true });
+writeFileSync(join(outputDir, 'POST.json'), JSON.stringify({ url: post.url }));
+console.log('POST.json delivered:', post.url);
